@@ -11,13 +11,13 @@ It currently supports monitoring TCP traffic on the local loopback interface and
 ## Dashboard Preview
 
 ### Security Dashboard
-![Security Dashboard](Network_IDS_Project/screenshots/Dashboard.png)
+![Security Dashboard](screenshots/dashboard.png)
 
 ### Live Network Traffic
-![Network Traffic](Network_IDS_Project/screenshots/Network%20Traffic%20page.png)
+![Network Traffic](screenshots/network-traffic.png)
 
 ### Security Alerts
-![Security Alerts](Network_IDS_Project/screenshots/Security%20ALERTS%20page.png)
+![Security Alerts](screenshots/security-alerts.png)
 
 ## Features
 
