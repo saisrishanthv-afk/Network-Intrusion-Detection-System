@@ -1,0 +1,545 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #0b1120;
+    color: #e5e7eb;
+    font-family: "Segoe UI", Arial, sans-serif;
+}
+
+.app-container {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* Sidebar */
+
+.sidebar {
+    width: 245px;
+    background: #111827;
+    border-right: 1px solid #253047;
+    padding: 25px 18px;
+    display: flex;
+    flex-direction: column;
+    flex-shrink: 0;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 48px;
+}
+
+.brand-icon {
+    width: 42px;
+    height: 42px;
+    background: #2563eb;
+    border-radius: 12px;
+    display: grid;
+    place-items: center;
+    font-size: 22px;
+    font-weight: bold;
+}
+
+.brand h2 {
+    font-size: 19px;
+    letter-spacing: 1px;
+}
+
+.brand h2 span {
+    color: #60a5fa;
+}
+
+.brand p {
+    font-size: 9px;
+    color: #94a3b8;
+    letter-spacing: 1px;
+    margin-top: 4px;
+}
+
+.nav-heading {
+    font-size: 10px;
+    color: #64748b;
+    letter-spacing: 1.5px;
+    margin-bottom: 15px;
+    padding-left: 10px;
+}
+
+nav {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.nav-link {
+    text-decoration: none;
+    color: #94a3b8;
+    padding: 13px;
+    border-radius: 8px;
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    font-size: 14px;
+}
+
+.nav-link.active,
+.nav-link:hover {
+    background: #1e293b;
+    color: #60a5fa;
+}
+
+.sidebar-bottom {
+    margin-top: auto;
+}
+
+.system-card {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 13px;
+    background: #1e293b;
+    border-radius: 9px;
+}
+
+.system-card strong,
+.system-card small {
+    display: block;
+}
+
+.system-card strong {
+    font-size: 13px;
+}
+
+.system-card small {
+    color: #94a3b8;
+    font-size: 11px;
+    margin-top: 4px;
+}
+
+.status-dot {
+    height: 9px;
+    width: 9px;
+    background: #64748b;
+    border-radius: 50%;
+    display: inline-block;
+    flex-shrink: 0;
+}
+
+.status-dot.running {
+    background: #22c55e;
+    box-shadow: 0 0 10px #22c55e;
+}
+
+.version {
+    font-size: 9px;
+    color: #64748b;
+    margin-top: 20px;
+    text-align: center;
+}
+
+
+/* Main Content */
+
+.main-content {
+    flex: 1;
+    padding: 30px;
+    min-width: 0;
+}
+
+.topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 28px;
+}
+
+.topbar h1 {
+    font-size: 25px;
+    margin-bottom: 7px;
+}
+
+.topbar p,
+.panel-heading p {
+    color: #94a3b8;
+    font-size: 13px;
+}
+
+.topbar-right {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+}
+
+.live-indicator {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    color: #94a3b8;
+    font-size: 11px;
+    letter-spacing: 1px;
+}
+
+.user-avatar {
+    width: 38px;
+    height: 38px;
+    background: #1d4ed8;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    font-size: 11px;
+    font-weight: bold;
+}
+
+
+/* Monitoring Controls */
+
+.control-panel {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 22px;
+    background: #111c30;
+    border: 1px solid #263750;
+    border-radius: 12px;
+    margin-bottom: 22px;
+}
+
+.control-panel h3 {
+    margin-bottom: 7px;
+    font-size: 16px;
+}
+
+.control-panel p {
+    color: #94a3b8;
+    font-size: 12px;
+}
+
+.control-buttons {
+    display: flex;
+    gap: 10px;
+}
+
+.btn {
+    border: none;
+    border-radius: 7px;
+    padding: 12px 16px;
+    font-weight: 600;
+    cursor: pointer;
+    font-size: 12px;
+}
+
+.btn:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+.btn-start {
+    background: #15803d;
+    color: white;
+}
+
+.btn-start:hover:not(:disabled) {
+    background: #16a34a;
+}
+
+.btn-stop {
+    background: #991b1b;
+    color: white;
+}
+
+.btn-stop:hover:not(:disabled) {
+    background: #dc2626;
+}
+
+
+/* Statistics */
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+    margin-bottom: 22px;
+}
+
+.stat-card {
+    background: #111827;
+    border: 1px solid #263047;
+    border-radius: 11px;
+    padding: 20px;
+    min-width: 0;
+}
+
+.stat-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: #94a3b8;
+    font-size: 12px;
+}
+
+.stat-icon {
+    font-size: 20px;
+}
+
+.blue { color: #60a5fa; }
+.red { color: #f87171; }
+.green { color: #4ade80; }
+.purple { color: #c084fc; }
+
+.stat-card h2 {
+    font-size: 28px;
+    margin-top: 20px;
+    margin-bottom: 7px;
+}
+
+.stat-card p {
+    color: #64748b;
+    font-size: 11px;
+}
+
+.status-text {
+    font-size: 19px !important;
+}
+
+
+/* Content Panels */
+
+.content-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(240px, 1fr);
+    gap: 18px;
+    margin-bottom: 22px;
+}
+
+.panel {
+    background: #111827;
+    border: 1px solid #263047;
+    border-radius: 11px;
+    padding: 20px;
+    min-width: 0;
+}
+
+.panel-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.panel-heading h3 {
+    font-size: 15px;
+    margin-bottom: 6px;
+}
+
+.small-label {
+    color: #60a5fa;
+    background: #172554;
+    padding: 6px 9px;
+    border-radius: 5px;
+    font-size: 9px;
+    white-space: nowrap;
+}
+
+
+/* Traffic Table */
+
+.table-wrapper {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    white-space: nowrap;
+}
+
+th {
+    text-align: left;
+    color: #64748b;
+    font-size: 10px;
+    text-transform: uppercase;
+    padding: 12px 10px;
+}
+
+td {
+    padding: 13px 10px;
+    border-top: 1px solid #263047;
+    font-size: 11px;
+    color: #cbd5e1;
+}
+
+tbody tr:hover {
+    background: #172033;
+}
+
+.flag-badge {
+    background: #1e3a5f;
+    color: #93c5fd;
+    padding: 4px 7px;
+    border-radius: 4px;
+}
+
+
+/* Port Distribution */
+
+.port-distribution {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.port-row {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.port-info {
+    display: flex;
+    justify-content: space-between;
+    color: #cbd5e1;
+    font-size: 11px;
+}
+
+.port-bar {
+    width: 100%;
+    height: 7px;
+    background: #263047;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.port-fill {
+    height: 100%;
+    background: #3b82f6;
+    border-radius: 10px;
+}
+
+
+/* Security Alerts */
+
+.alerts-panel {
+    margin-bottom: 22px;
+}
+
+.alert-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.alert-item {
+    background: #1a2334;
+    border-left: 3px solid #ef4444;
+    border-radius: 6px;
+    padding: 14px;
+}
+
+.alert-item.repeated {
+    border-left-color: #f59e0b;
+}
+
+.alert-title {
+    font-size: 12px;
+    font-weight: bold;
+    margin-bottom: 7px;
+}
+
+.alert-details {
+    font-size: 11px;
+    color: #94a3b8;
+    line-height: 1.7;
+}
+
+.alert-time {
+    font-size: 10px;
+    color: #64748b;
+    margin-top: 7px;
+}
+
+.empty-state {
+    text-align: center;
+    color: #64748b;
+    padding: 25px 10px;
+    font-size: 12px;
+}
+
+
+/* Footer and Toast */
+
+footer {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    color: #64748b;
+    font-size: 10px;
+    padding: 10px 0;
+}
+
+.toast {
+    position: fixed;
+    bottom: 25px;
+    right: 25px;
+    background: #1e293b;
+    border: 1px solid #475569;
+    color: white;
+    padding: 14px 20px;
+    border-radius: 8px;
+    font-size: 12px;
+    display: none;
+    z-index: 10;
+}
+
+
+/* Responsive Design */
+
+@media (max-width: 1050px) {
+    .stats-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .content-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 700px) {
+    .sidebar {
+        display: none;
+    }
+
+    .main-content {
+        padding: 18px;
+    }
+
+    .topbar,
+    .control-panel {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .control-buttons {
+        width: 100%;
+    }
+
+    .btn {
+        flex: 1;
+    }
+
+    footer {
+        flex-direction: column;
+    }
+}
+
+@media (max-width: 420px) {
+    .stats-grid {
+        grid-template-columns: 1fr;
+    }
+}

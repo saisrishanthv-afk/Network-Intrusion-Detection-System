@@ -1,0 +1,236 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Network IDS | Security Dashboard</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <div class="app-container">
+
+        <!-- Sidebar -->
+        <aside class="sidebar">
+
+            <div class="brand">
+                <div class="brand-icon">N</div>
+                <div>
+                    <h2>NET<span>GUARD</span></h2>
+                    <p>INTRUSION DETECTION</p>
+                </div>
+            </div>
+
+            <div class="nav-heading">MONITORING</div>
+
+            <nav>
+                <a href="#" class="nav-link active">
+                    <span>◈</span> Dashboard
+                </a>
+
+                <a href="#traffic" class="nav-link">
+                    <span>⌁</span> Network Traffic
+                </a>
+
+                <a href="#alerts" class="nav-link">
+                    <span>⚠</span> Security Alerts
+                </a>
+            </nav>
+
+            <div class="sidebar-bottom">
+                <div class="system-card">
+                    <div class="status-dot"></div>
+                    <div>
+                        <strong>Local IDS</strong>
+                        <small>Windows monitoring</small>
+                    </div>
+                </div>
+                <p class="version">NETWORK IDS · VERSION 1.0</p>
+            </div>
+
+        </aside>
+
+
+        <!-- Main Content -->
+        <main class="main-content">
+
+            <header class="topbar">
+
+                <div>
+                    <h1>Security Overview</h1>
+                    <p>Real-time network intrusion monitoring</p>
+                </div>
+
+                <div class="topbar-right">
+                    <div class="live-indicator">
+                        <span class="status-dot" id="headerDot"></span>
+                        <span id="headerStatus">STOPPED</span>
+                    </div>
+                    <div class="user-avatar">SOC</div>
+                </div>
+
+            </header>
+
+
+            <!-- Monitoring Controls -->
+            <section class="control-panel">
+
+                <div>
+                    <h3>Network Monitoring</h3>
+                    <p id="monitorMessage">Monitoring is currently stopped.</p>
+                </div>
+
+                <div class="control-buttons">
+                    <button id="startBtn" class="btn btn-start">
+                        ▶ Start Monitoring
+                    </button>
+
+                    <button id="stopBtn" class="btn btn-stop" disabled>
+                        ■ Stop Monitoring
+                    </button>
+                </div>
+
+            </section>
+
+
+            <!-- Statistics -->
+            <section class="stats-grid">
+
+                <div class="stat-card">
+                    <div class="stat-top">
+                        <span>Total Packets</span>
+                        <span class="stat-icon blue">⌁</span>
+                    </div>
+                    <h2 id="totalPackets">0</h2>
+                    <p>Captured TCP packets</p>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-top">
+                        <span>Security Alerts</span>
+                        <span class="stat-icon red">⚠</span>
+                    </div>
+                    <h2 id="totalAlerts">0</h2>
+                    <p>Detected suspicious events</p>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-top">
+                        <span>Monitoring Status</span>
+                        <span class="stat-icon green">◉</span>
+                    </div>
+                    <h2 id="monitoringStatus" class="status-text">STOPPED</h2>
+                    <p>Packet capture engine</p>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-top">
+                        <span>Detection Rules</span>
+                        <span class="stat-icon purple">⌘</span>
+                    </div>
+                    <h2>02</h2>
+                    <p>Active detection rules</p>
+                </div>
+
+            </section>
+
+
+            <!-- Traffic and Distribution -->
+            <section class="content-grid" id="traffic">
+
+                <div class="panel traffic-panel">
+
+                    <div class="panel-heading">
+                        <div>
+                            <h3>Live Network Traffic</h3>
+                            <p>Most recently captured TCP packets</p>
+                        </div>
+                        <span class="small-label">LATEST 100</span>
+                    </div>
+
+                    <div class="table-wrapper">
+
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Source IP</th>
+                                    <th>Destination IP</th>
+                                    <th>Source Port</th>
+                                    <th>Destination Port</th>
+                                    <th>Flags</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="trafficTable">
+                                <tr>
+                                    <td colspan="5" class="empty-state">
+                                        Waiting for network traffic...
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+
+                    </div>
+
+                </div>
+
+
+                <div class="panel distribution-panel">
+
+                    <div class="panel-heading">
+                        <div>
+                            <h3>Destination Ports</h3>
+                            <p>Distribution in recent packets</p>
+                        </div>
+                    </div>
+
+                    <div id="portDistribution" class="port-distribution">
+                        <p class="empty-state">No traffic data available.</p>
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- Security Alerts -->
+            <section class="panel alerts-panel" id="alerts">
+
+                <div class="panel-heading">
+                    <div>
+                        <h3>Security Alerts</h3>
+                        <p>Recent detected suspicious activity</p>
+                    </div>
+
+                    <span class="small-label">LATEST 100</span>
+                </div>
+
+                <div id="alertList" class="alert-list">
+                    <div class="empty-state">
+                        No security alerts detected.
+                    </div>
+                </div>
+
+            </section>
+
+
+            <footer>
+                Network IDS Monitoring System
+                <span>Built with Python, Scapy and Flask</span>
+            </footer>
+
+        </main>
+
+    </div>
+
+    <div id="toast" class="toast"></div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+
+</body>
+</html>
