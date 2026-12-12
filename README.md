@@ -8,6 +8,17 @@ This project demonstrates basic network monitoring and intrusion detection using
 
 It currently supports monitoring TCP traffic on the local loopback interface and identifying selected suspicious patterns in a controlled testing environment.
 
+## Dashboard Preview
+
+### Security Dashboard
+![Security Dashboard](Network_IDS_Project/screenshots/Dashboard.png)
+
+### Live Network Traffic
+![Network Traffic](Network_IDS_Project/screenshots/Network%20Traffic%20page.png)
+
+### Security Alerts
+![Security Alerts](Network_IDS_Project/screenshots/Security%20ALERTS%20page.png)
+
 ## Features
 
 - Live TCP packet capture using Scapy.
